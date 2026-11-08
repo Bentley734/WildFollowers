@@ -1,3 +1,16 @@
+# WildFollowers 3.4.8 - Shared resident artwork
+
+Other mods can now use your selected Wild sprites artwork for stationary
+Pokemon, including TileShift's clinic Chansey. The prepared-art API shares the
+existing G9, EE and Companion images without creating another follower or wild
+encounter. Sprite choices, saved preferences and gameplay remain unchanged.
+Consumers can request a source override for a specific resident; TileShift uses
+the compact EE Chansey when Companion is selected without changing other Pokemon.
+Import `WildFollowers-v3.4.8.zip` and restart the game.
+
+Developer integration and complete image ownership, anchor and Crystal OAM
+contracts are documented in [OVERWORLD-SPRITE-API.md](OVERWORLD-SPRITE-API.md).
+
 # WildFollowers 3.4.7 - Launcher compatibility
 
 Allow Gen1Recomp 0.3.54 and newer by removing the upper launcher-version bound. Existing mod ID, saved settings, sprites and gameplay are retained. Import `WildFollowers-v3.4.7.zip` and restart the game.

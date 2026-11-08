@@ -10,7 +10,9 @@ return function(mod,include)
   local V=require('src.core.GameVersion')
   -- Native GB feet end at cell Y + 12; GBA feet end at cell Y + 16.
   local footY=V.generation()==3 and 16 or 12
-  function S:get(national,actor)
+  -- Prepared resident requests may choose a source without changing the saved
+  -- wild/follower selections. Existing two-argument callers keep their behavior.
+  function S:get(national,actor,sourceOverride)
     local form,formName
     if actor then form,formName=Forms:resolve(actor.species) end
     if form then national=form.national end
@@ -19,7 +21,7 @@ return function(mod,include)
     local function add(path)
       if path and not seen[path] then paths[#paths+1]=path;seen[path]=true end
     end
-    local source=actor and mod.options:get(actor.follower and 'follower_sprites' or 'wild_sprites')
+    local source=sourceOverride or actor and mod.options:get(actor.follower and 'follower_sprites' or 'wild_sprites')
     local useEE=source=='ee'
     local useCompanion=source=='companion'
     local shiny,female=false,false

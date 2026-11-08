@@ -1,3 +1,13 @@
+## 3.4.8
+
+- Expose a versioned prepared-art API for other mods' stationary Pokemon.
+- Reuse the selected Wild sprites source, native anchors and complete standing
+  frames, with prebuilt Crystal OAM slices and cached image ownership.
+- Revoke stale artwork leases on selection changes, runtime unloading or
+  disposal. Existing follower/wild behavior and every supplied image are retained.
+- Allow a consumer to override one resident's source for a selected style,
+  without changing ordinary wild Pokemon, followers or saved preferences.
+
 ## 3.4.7
 
 - Remove the upper Gen1Recomp launcher-version bound while retaining the 0.3.54 minimum and existing preferences.
